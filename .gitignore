@@ -1,0 +1,29 @@
+# Dépendances
+node_modules/
+.pnp
+.pnp.js
+
+# Build Next.js
+.next/
+out/
+build/
+dist/
+
+# Environnement (SECRETS !)
+.env*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Cache & divers
+.cache/
+.turbo/
+.vercel/
+.DS_Store
+*.pem
+coverage/
