@@ -11,6 +11,11 @@ function iso(offsetDays: number): string {
 }
 
 export async function POST() {
+  // 🔒 Guard : seed uniquement en développement
+  if (process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "Not available" }, { status: 404 });
+  }
+
   try {
     const existing = await db.select().from(clients).limit(1);
     if (existing.length > 0) {
@@ -29,7 +34,8 @@ export async function POST() {
     ]);
 
     return NextResponse.json({ ok: true });
-  } catch (e: any) {
-    return NextResponse.json({ error: e.message }, { status: 500 });
+  } catch (e) {
+    console.error("[seed]", e);
+    return NextResponse.json({ error: "Internal error" }, { status: 500 });
   }
 }
